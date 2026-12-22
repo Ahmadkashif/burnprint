@@ -1,0 +1,72 @@
+$ ./vl -m p02_features demo --no-play --no-pause --protocol heldout
+Fan 00 from MIMII (public recordings of fans, not burners).
+The detector learned 'good' from good clips of the OTHER machines. It has never seen a faulty clip.
+
+==============================================================================
+ STEP 1 of 8  A good unit
+==============================================================================
+good fan: data/mimii_fan_6dB/id_00/good/00000909.wav
+level                                              -46.1 dBFS
+  audio: p02_features/outputs/demo/good_fan.wav   (first 5 s, played 20 dB louder)
+
+==============================================================================
+ STEP 2 of 8  The unit under test
+==============================================================================
+faulty fan: data/mimii_fan_6dB/id_00/faulty/00000269.wav
+level                                              -45.7 dBFS
+  audio: p02_features/outputs/demo/faulty_fan.wav   (first 5 s, played 20 dB louder)
+
+==============================================================================
+ STEP 3 of 8  Sound to log-mel
+==============================================================================
+Each 25 ms of sound becomes 80 band levels, 100 times a second.
+samples in                                         160000
+log-mel out (bands x frames)                       80 x 1001
+  plot: p02_features/outputs/machine_logmels.png
+
+==============================================================================
+ STEP 4 of 8  Log-mel to 78 numbers
+==============================================================================
+13 MFCC, their slopes and the slopes of the slopes: mean and std of each.
+of the 78 numbers, the 5 that differ most  good fan  faulty fan
+-----------------------------------------  --------  ----------
+mean of MFCC 1                                81.38       53.81
+mean of MFCC 4                                 6.37       -1.12
+mean of MFCC 2                                 3.03        9.17
+std of MFCC 1                                  5.45       10.88
+std of MFCC 0                                  5.90       11.08
+
+==============================================================================
+ STEP 5 of 8  Where the clips land
+==============================================================================
+A flat map of the 78 numbers, fitted on good clips only.
+share of the good clips' variation on this map     73 %
+  plot: p02_features/outputs/machine_map.png
+
+==============================================================================
+ STEP 6 of 8  The verdict
+==============================================================================
+Threshold: only 10% of other good clips sit further out.
+unit        distance  threshold  verdict
+----------  --------  ---------  -------
+good fan     0.00236    0.00078  FAULTY
+faulty fan   0.00324    0.00078  FAULTY
+
+==============================================================================
+ STEP 7 of 8  Where it fails
+==============================================================================
+A faulty unit that the rule calls good.
+  None on this machine: every faulty test clip of fan 00 is over the threshold.
+
+==============================================================================
+ STEP 8 of 8  The score
+==============================================================================
+All 4 fans, target false-alarm rate 10%.
+detector       test                                                detected %  false alarms %  AUC
+-------------  --------------------------------------------------  ----------  --------------  -----
+78 numbers     A. Held-out machine (learned from the other three)        34.2            28.3  0.649
+78 numbers     B. Known machine (learned from its own good clips)        62.5            10.7  0.864
+loudness only  A. Held-out machine (learned from the other three)        79.5            24.3  0.781
+loudness only  B. Known machine (learned from its own good clips)        85.2            10.3  0.934
+
+On these recordings a plain level meter beats the 78 numbers. See `levels` for why to doubt both.

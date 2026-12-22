@@ -1,0 +1,25 @@
+$ ./vl -m p02_features machine --inject gain
+
+== Good-unit detector on MIMII fans: scorer embedding, metric cosine, CMVN none, scale none, fault: gain ==
+test clips                                         300 good, 400 faulty
+target false-alarm rate                            10%
+
+== A. Held-out machine (learned from the other three) ==
+machine  threshold  detected %  false alarms %  AUC    detected % if FA were 10%
+-------  ---------  ----------  --------------  -----  -------------------------
+fan 00     0.00078       100.0           100.0  0.640                       49.0
+fan 02     0.00192        77.0            98.7  0.334                       19.0
+fan 04     0.00231        98.0            93.3  0.833                       64.0
+fan 06     0.00212        54.0            93.3  0.291                       17.0
+mean             -        82.2            96.3  0.524                       37.2
+95% intervals: detected 79.2 to 85.2 %, false alarms 94.0 to 98.3 %, AUC 0.485 to 0.562
+
+== B. Known machine (learned from its own good clips) ==
+machine  threshold  detected %  false alarms %  AUC    detected % if FA were 10%
+-------  ---------  ----------  --------------  -----  -------------------------
+fan 00     0.00113        98.0           100.0  0.701                       54.0
+fan 02     0.00045       100.0           100.0  0.458                       38.0
+fan 04     0.00049       100.0           100.0  0.869                       71.0
+fan 06     0.00073       100.0            96.0  0.525                       32.0
+mean             -        99.5            99.0  0.638                       48.8
+95% intervals: detected 98.8 to 100.0 %, false alarms 97.7 to 100.0 %, AUC 0.597 to 0.676

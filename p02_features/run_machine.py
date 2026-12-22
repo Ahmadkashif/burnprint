@@ -1,6 +1,6 @@
 """CLI handlers for the burner tester: evaluate the good-unit detector, or score one WAV.
 
-What it is: the commands machine and score.
+What it is: the commands machine, ablation, levels and score.
 
 Why it exists: this is the customer's question. Train on good units only, then
 ask how many faulty ones are caught when 1 good unit in 10 may be flagged.
@@ -109,8 +109,11 @@ def save_scores(by_protocol: dict, summaries: dict, suffix: str) -> None:
     print("saved:", short_path(path))
 
 
+MEAN_MFCC0 = 0       # position of the clip's average level in the 78 numbers
+
 # The ablation table: change one choice at a time. Row 1 is the headline, fixed in PLAN.md.
 ABLATIONS = [("78-d, cosine (headline)", {}), ("loudness only", {"scorer": "loudness"}),
+             ("78-d without its level number *", {"drop_level": True}),
              ("CMVN mean only", {"cmvn": "mean"}), ("CMVN mean and variance", {"cmvn": "meanvar"}),
              ("euclidean", {"metric": "euclidean"}), ("z-score, cosine", {"scale": "zscore"}),
              ("z-score, euclidean", {"scale": "zscore", "metric": "euclidean"})]
@@ -122,6 +125,8 @@ def run_ablation(args) -> None:
     for name, change in ABLATIONS:
         change = dict(change)
         data = machine_data(args.type, change.pop("cmvn", "none"))
+        if change.pop("drop_level", False):
+            data["vectors"] = np.delete(data["vectors"], MEAN_MFCC0, axis=1)
         row = [name]
         for protocol in ("heldout", "known"):
             s = summarise(evaluate(data, protocol, far=args.far, **change), args.far)
@@ -129,6 +134,21 @@ def run_ablation(args) -> None:
         rows.append(row)
     print_table(["features", "A detected %", "A false al. %", "A AUC", "B detected %", "B false al. %", "B AUC"], rows)
     print("A = held-out machine, B = known machine. Averages over 4 machines.")
+    print("* added after seeing the loudness result; every other row was planned before any result.")
+
+
+def run_levels(args) -> None:
+    """Loudness block by block, in recording order: is level a sign of the fault or of the recording day?"""
+    data, store = machine_data(args.type), load_store(f"mimii_{args.type}")
+    heading(f"Median level of each block of clips, MIMII {args.type}s, dBFS, in file order")
+    for machine in np.unique(data["machine_id"]):
+        here = data["machine_id"] == machine
+        for label, name in enumerate(("good", "faulty")):
+            mine = here & (data["label"] == label)
+            medians = [float(np.median(data["levels"][mine & (store["block"] == b)]))
+                       for b in np.unique(store["block"][mine])]
+            print(f"fan {machine} {name:<7}" + " ".join(f"{m:6.1f}" for m in medians)
+                  + f"   spread {max(medians) - min(medians):.1f} dB")
 
 
 def train_detector(data: dict, machine: str, far: float, protocol: str = "known") -> GoodUnitDetector:

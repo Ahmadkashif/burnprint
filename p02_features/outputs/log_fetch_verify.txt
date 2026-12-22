@@ -1,0 +1,2 @@
+clips checked against the manifest CRC-32          1600
+damaged or missing                                 0

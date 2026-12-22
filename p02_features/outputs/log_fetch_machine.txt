@@ -1,0 +1,29 @@
+
+== MIMII fan, 6 dB SNR (CC BY-SA 4.0, Hitachi) ==
+full archive                                       10.16 GB
+clips in this slice                                1600
+bytes to transfer                                  2.93 GB
+    4 of 88 blocks,   118 s
+    8 of 88 blocks,   170 s
+   12 of 88 blocks,   203 s
+   16 of 88 blocks,   247 s
+   20 of 88 blocks,   286 s
+   24 of 88 blocks,   431 s
+   28 of 88 blocks,   446 s
+   32 of 88 blocks,   518 s
+   36 of 88 blocks,   553 s
+   40 of 88 blocks,   567 s
+   44 of 88 blocks,   658 s
+   48 of 88 blocks,   698 s
+   52 of 88 blocks,   747 s
+   56 of 88 blocks,   872 s
+   60 of 88 blocks,   918 s
+   64 of 88 blocks,   927 s
+   68 of 88 blocks,  1082 s
+   72 of 88 blocks,  1098 s
+   76 of 88 blocks,  1169 s
+   80 of 88 blocks,  1232 s
+   84 of 88 blocks,  1305 s
+   88 of 88 blocks,  1360 s
+clips saved and checked (CRC-32)                   1600
+size on disk                                       0.51 GB

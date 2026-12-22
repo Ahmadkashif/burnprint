@@ -191,10 +191,14 @@ def classify_file(args, store, target: str) -> None:
     """Your own recording: an out-of-distribution check with no label to score against."""
     from p02_features.datasets import load_at_rate
 
-    config, mode, metric = store_config(store), args.cmvn[0], args.metric[0]
-    model = NearestCentroid(metric).fit(embeddings_with(store, mode), store[target])
+    config, mode, metric, scale = store_config(store), args.cmvn[0], args.metric[0], args.scale[0]
+    vectors = embeddings_with(store, mode)
     vector = embed(load_at_rate(args.input, config.sr), config, mode)[None, :]
-    kv(f"{short_path(args.input)} sounds most like {target}", model.predict(vector)[0])
+    if scale == "zscore":
+        scaler = Scaler().fit(vectors)
+        vectors, vector = scaler.transform(vectors), scaler.transform(vector)
+    guess = NearestCentroid(metric).fit(vectors, store[target]).predict(vector)[0]
+    kv(f"{short_path(args.input)} sounds most like {target}", f"{guess} ({metric}, CMVN {mode}, scale {scale})")
 
 
 def run_digits(args) -> None:

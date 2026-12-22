@@ -1,0 +1,25 @@
+$ ./vl -m p02_features machine --scorer loudness
+
+== Good-unit detector on MIMII fans: scorer loudness, metric cosine, CMVN none, scale none, fault: none ==
+test clips                                         300 good, 400 faulty
+target false-alarm rate                            10%
+
+== A. Held-out machine (learned from the other three) ==
+machine  threshold  detected %  false alarms %  AUC    detected % if FA were 10%
+-------  ---------  ----------  --------------  -----  -------------------------
+fan 00     0.65569        78.0            92.0  0.651                       61.0
+fan 02     0.80802        70.0             2.7  0.716                       70.0
+fan 04     0.97908        70.0             0.0  0.756                       70.0
+fan 06     0.80336       100.0             2.7  1.000                      100.0
+mean             -        79.5            24.3  0.781                       75.2
+95% intervals: detected 75.7 to 83.0 %, false alarms 22.3 to 26.3 %, AUC 0.743 to 0.818
+
+== B. Known machine (learned from its own good clips) ==
+machine  threshold  detected %  false alarms %  AUC    detected % if FA were 10%
+-------  ---------  ----------  --------------  -----  -------------------------
+fan 00     0.59254        81.0             8.0  0.946                       85.0
+fan 02     0.23720        85.0            14.7  0.961                       84.0
+fan 04     0.41970        75.0            13.3  0.829                       74.0
+fan 06     0.59887       100.0             5.3  1.000                      100.0
+mean             -        85.2            10.3  0.934                       85.8
+95% intervals: detected 82.0 to 88.5 %, false alarms 7.0 to 14.0 %, AUC 0.914 to 0.952

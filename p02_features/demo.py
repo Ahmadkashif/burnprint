@@ -35,9 +35,15 @@ from p02_features.store import level_dbfs, load_store, store_config
 
 DEMO_DIR = OUTPUT_DIR / "demo"
 LISTEN_SECONDS = 5.0
+PLAYBACK_GAIN_DB = 20.0      # the fans were recorded near -46 dBFS, too quiet for laptop speakers
 TOTAL_STEPS = 8
 ROW_NAMES = [f"{stat} of {kind}{k}" for stat in ("mean", "std")
              for kind in ("MFCC ", "delta ", "delta-delta ") for k in range(13)]
+
+
+def listening_copy(x: np.ndarray, rate_hz: int) -> np.ndarray:
+    """The first seconds, turned up by one fixed gain. Scoring always uses the untouched clip."""
+    return np.clip(x[:int(LISTEN_SECONDS * rate_hz)] * 10 ** (PLAYBACK_GAIN_DB / 20), -1.0, 1.0)
 
 
 class Stepper:
@@ -51,8 +57,8 @@ class Stepper:
         print(f"\n{'=' * 78}\n STEP {self.number} of {TOTAL_STEPS}  {title}\n{'=' * 78}\n{what}")
 
     def listen(self, label: str, x: np.ndarray, rate_hz: int) -> None:
-        path = write_wav(DEMO_DIR / f"{label.replace(' ', '_')}.wav", x[:int(LISTEN_SECONDS * rate_hz)], rate_hz)
-        print(f"  audio: {short_path(path)}   ({label}, first {LISTEN_SECONDS:.0f} s)")
+        path = write_wav(DEMO_DIR / f"{label.replace(' ', '_')}.wav", listening_copy(x, rate_hz), rate_hz)
+        print(f"  audio: {short_path(path)}   (first {LISTEN_SECONDS:.0f} s, played {PLAYBACK_GAIN_DB:.0f} dB louder)")
         if self.play:
             print("  playing ...")
             player.play(path)
@@ -139,7 +145,7 @@ def run_demo(args) -> None:
     step.start("Log-mel to 78 numbers", "13 MFCC, their slopes and the slopes of the slopes: mean and std of each.")
     show_numbers(cases)
 
-    step.start("Where the clips land", "Two of the 78 dimensions' worth of view, fitted on good clips only.")
+    step.start("Where the clips land", "A flat map of the 78 numbers, fitted on good clips only.")
     show_map(args, data, cases)
 
     step.start("The verdict", f"Threshold: only {args.far:.0%} of other good clips sit further out.")
@@ -157,7 +163,10 @@ def run_demo(args) -> None:
 
     step.start("The score", f"All 4 fans, target false-alarm rate {args.far:.0%}.")
     rows = []
-    for protocol in ("heldout", "known"):
-        s = summarise(evaluate(data, protocol, far=args.far), args.far)
-        rows.append((PROTOCOL_TITLES[protocol], percent(s["detection"]), percent(s["false_alarm"]), f"{s['auc']:.3f}"))
-    print_table(["test", "detected %", "false alarms %", "AUC"], rows)
+    for scorer, name in (("embedding", "78 numbers"), ("loudness", "loudness only")):
+        for protocol in ("heldout", "known"):
+            s = summarise(evaluate(data, protocol, scorer=scorer, far=args.far), args.far)
+            rows.append((name, PROTOCOL_TITLES[protocol], percent(s["detection"]), percent(s["false_alarm"]),
+                         f"{s['auc']:.3f}"))
+    print_table(["detector", "test", "detected %", "false alarms %", "AUC"], rows)
+    print("\nOn these recordings a plain level meter beats the 78 numbers. See `levels` for why to doubt both.")

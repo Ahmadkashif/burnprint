@@ -2,8 +2,8 @@
 
     front end    filterbank, logmel, whisper, mfcc
     speech       store, pca, digits, speakers, record
-    machines     fetch-machine, machine, ablation, score
-    tools        demo, deck-data, all
+    machines     fetch-machine, machine, ablation, levels, score
+    tools        demo, samples, deck-data, all
 
 Why it exists: you change behaviour only through these flags, never by editing
 code. `./vl -m p02_features <subcommand> --help` lists them. `all` reruns every
@@ -44,9 +44,10 @@ ALL_RUNS: dict[str, list[str]] = {
     "machine": ["machine", "--save", "_headline"],
     "machine_loudness": ["machine", "--scorer", "loudness"],
     "ablation": ["ablation"],
+    "levels": ["levels"],
     "machine_5_good": ["machine", "--good-clips", "5"],
-    "demo": ["demo", "--no-play", "--no-pause"],
     "demo_heldout": ["demo", "--no-play", "--no-pause", "--protocol", "heldout"],
+    "demo": ["demo", "--no-play", "--no-pause"],
     "break_wrong_scale": ["whisper", "--clips", "1", "--inject", "wrong-scale"],
     "break_ln": ["whisper", "--clips", "1", "--inject", "ln"],
     "break_last_frame": ["whisper", "--clips", "1", "--inject", "keep-last-frame"],
@@ -151,6 +152,9 @@ def add_machines(sub) -> None:
     p.add_argument("--type", choices=mimii.MACHINE_TYPES, default="fan")
     p.add_argument("--far", type=float, default=anomaly.DEFAULT_FAR)
 
+    p = sub.add_parser("levels", help="loudness block by block: fault, or recording day?")
+    p.add_argument("--type", choices=mimii.MACHINE_TYPES, default="fan")
+
     p = sub.add_parser("score", help="distance and verdict for one WAV")
     p.add_argument("wav", type=Path)
     add_detector_flags(p)
@@ -169,6 +173,7 @@ def add_tools(sub) -> None:
     p.add_argument("--input", type=Path, default=None, help="score this WAV instead of the faulty clip")
     p.add_argument("--no-play", action="store_true")
     p.add_argument("--no-pause", action="store_true")
+    sub.add_parser("samples", help="cut the four short clips that ship with the repo")
     sub.add_parser("deck-data", help="export the arrays behind the deck's sliders")
     p = sub.add_parser("all", help="rerun the deck's commands and save each printout")
     p.add_argument("--only", nargs="*", default=None, help="only runs whose name starts with one of these")
@@ -224,15 +229,16 @@ def run_all(args) -> None:
 
 def handler_for(command: str):
     """Import only what the command needs, so --help stays fast."""
-    from p02_features import deck_data, demo, run_fsdd, run_machine, run_parity
+    from p02_features import deck_data, demo, run_fsdd, run_machine, run_parity, samples
 
     return {"filterbank": run_parity.run_filterbank, "logmel": run_parity.run_logmel,
             "whisper": run_parity.run_whisper, "mfcc": run_parity.run_mfcc,
             "store": run_fsdd.run_store, "pca": run_fsdd.run_pca, "digits": run_fsdd.run_digits,
             "speakers": run_fsdd.run_speakers, "record": run_record, "fetch-machine": mimii.run_fetch,
             "machine": run_machine.run_machine, "ablation": run_machine.run_ablation,
+            "levels": run_machine.run_levels,
             "score": run_machine.run_score, "demo": demo.run_demo, "deck-data": deck_data.run_deck_data,
-            "all": run_all}[command]
+            "samples": samples.run_samples, "all": run_all}[command]
 
 
 def main(argv: list[str] | None = None) -> int:

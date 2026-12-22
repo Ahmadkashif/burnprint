@@ -2,7 +2,15 @@
 import pytest
 
 from p02_features import __main__ as cli
-from p02_features import datasets
+from p02_features import datasets, demo, plots, run_fsdd, run_machine
+
+
+@pytest.fixture(autouse=True)
+def separate_outputs(monkeypatch, tmp_path):
+    """The deck quotes the files in outputs/, so a test run must never rewrite them."""
+    for module in (cli, plots, run_fsdd, run_machine):
+        monkeypatch.setattr(module, "OUTPUT_DIR", tmp_path)
+    monkeypatch.setattr(demo, "DEMO_DIR", tmp_path / "demo")
 
 
 def test_every_deck_command_parses():
@@ -37,3 +45,10 @@ def test_missing_data_is_explained(monkeypatch, tmp_path, capsys):
     monkeypatch.setattr("p02_features.store.STORE_DIR", tmp_path)
     assert cli.main(["machine"]) == 1
     assert "store build --set machine" in capsys.readouterr().err
+
+
+def test_your_own_file_uses_the_chosen_scaling(fsdd, capsys):
+    clip = datasets.FSDD_DIR / "7_jackson_0.wav"
+    assert cli.main(["digits", "--scale", "zscore", "--input", str(clip)]) == 0
+    assert "sounds most like digit" in (printed := capsys.readouterr().out)
+    assert "7 (cosine, CMVN none, scale zscore)" in printed

@@ -1,0 +1,25 @@
+$ ./vl -m p02_features store build --set machine
+built                                              data/p02_features/mimii_fan_v1.npz
+time to read, extract and save                     19.9 s (load average at start 12.4, shared machine)
+
+== Store mimii_fan, format version 1 ==
+key          shape         type
+-----------  ------------  -------
+config_json  scalar        <U199
+mfcc         1601600 x 13  float32
+logmel       1601600 x 80  float32
+offsets              1601  int64
+embedding    1600 x 78     float32
+clip_id              1600  <U21
+split                1600  <U9
+machine_id           1600  <U2
+label                1600  int64
+block                1600  int64
+level_dbfs           1600  float32
+config: {"format_version": 1, "name": "mimii_fan", "kind": "machine", "sr": 16000, "n_fft": 400, "hop": 160, "n_mels": 80, "fmax": 8000.0, "n_mfcc": 13, "delta_width": 2, "top_db": 80.0, "pre_emphasis": 0.0}
+size on disk                                       596.55 MB
+consistency check                                  passed
+
+real	0m20.833s
+user	2m18.844s
+sys	0m8.609s
