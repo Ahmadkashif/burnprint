@@ -1,0 +1,41 @@
+{
+  "digit/official": {
+    "cosine|meanvar|none": 0.4833,
+    "cosine|meanvar|zscore": 0.5733,
+    "cosine|mean|none": 0.2967,
+    "cosine|mean|zscore": 0.66,
+    "cosine|none|none": 0.47,
+    "cosine|none|zscore": 0.84,
+    "euclidean|meanvar|none": 0.4833,
+    "euclidean|meanvar|zscore": 0.5667,
+    "euclidean|mean|none": 0.1933,
+    "euclidean|mean|zscore": 0.6533,
+    "euclidean|none|none": 0.32,
+    "euclidean|none|zscore": 0.84
+  },
+  "digit/random": {
+    "cosine|none|none": 0.5126
+  },
+  "digit/speaker-out": {
+    "cosine|meanvar|none": 0.3523,
+    "cosine|meanvar|zscore": 0.417,
+    "cosine|mean|none": 0.2573,
+    "cosine|mean|zscore": 0.466,
+    "cosine|none|none": 0.3857,
+    "cosine|none|zscore": 0.6063
+  },
+  "speaker/official": {
+    "cosine|meanvar|none": 0.5533,
+    "cosine|meanvar|zscore": 0.63,
+    "cosine|mean|none": 0.5233,
+    "cosine|mean|zscore": 0.7633,
+    "cosine|none|none": 0.86,
+    "cosine|none|zscore": 0.91,
+    "euclidean|meanvar|none": 0.5467,
+    "euclidean|meanvar|zscore": 0.6167,
+    "euclidean|mean|none": 0.5767,
+    "euclidean|mean|zscore": 0.7733,
+    "euclidean|none|none": 0.8933,
+    "euclidean|none|zscore": 0.89
+  }
+}

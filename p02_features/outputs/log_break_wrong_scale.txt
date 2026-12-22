@@ -1,0 +1,8 @@
+$ ./vl -m p02_features whisper --clips 1 --inject wrong-scale
+
+== Whisper parity on 1 LibriSpeech clips, float32, fault: wrong-scale ==
+clip              length          our shape  same shape  max diff
+----------------  --------------  ---------  ----------  --------
+1272-128104-0000  5.9 s           80x585     yes          1.2e+00
+1272-128104-0000  padded to 30 s  80x3000    yes          1.2e+00
+largest difference                                 1.2e+00

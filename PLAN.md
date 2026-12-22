@@ -82,7 +82,7 @@ P1 supplies `stft`, `frame`, `resample_to`, `load_audio`, `write_wav` and `playe
 | `mfcc` | `--input --n-mfcc --n-mels --delta-width --cmvn none,mean,meanvar --preemphasis --lifter --inject` |
 | `pca` | `--utterances 1000 --components 13 --seed` |
 | `digits`, `speakers` | `--metric cosine,euclidean --cmvn none,mean,meanvar --split official,speaker-out,random --scale none,zscore --inject` |
-| `store` | `build,verify,info`, `--set fsdd,machine`, `--sr 8000,16000`, `--force` |
+| `store` | `build,verify`, `--set fsdd,machine`, `--sr 8000,16000`, `--type fan,pump` |
 | `fetch-machine` | `--good 300 --faulty 100 --dry-run` (prints the exact bytes first) |
 | `machine` | `--protocol both,known,heldout --far 0.10 --metric --cmvn --scale --good-clips N --inject` |
 | `score` | `WAV --machine 00 --far 0.10` |
@@ -151,6 +151,7 @@ Clips have different lengths. Frames of all clips are stacked into one long arra
 | `split` | n_clips | unicode | FSDD: `train`, `test`. Machine: `centroid`, `threshold`, `test` |
 | `digit`, `speaker`, `take` | n_clips | int64, unicode, int64 | FSDD only |
 | `machine_id`, `label`, `block` | n_clips | unicode, int64, int64 | machine only; label 0 good, 1 faulty |
+| `level_dbfs` | n_clips | float32 | machine only; RMS level, for the loudness-only check |
 | `config_json` | scalar | unicode | every feature setting, plus the format version |
 
 | Setting | FSDD | Machine |
@@ -159,7 +160,7 @@ Clips have different lengths. Frames of all clips are stacked into one long arra
 | Window, hop | 200, 80 samples (25 ms, 10 ms) | 400, 160 samples (25 ms, 10 ms) |
 | Mel bands, top frequency | 40, 4,000 Hz | 80, 8,000 Hz |
 
-FSDD uses 40 bands because at 8 kHz a 200-sample window gives only 101 frequency bins, and 80 narrow triangles would leave some low bands empty. `store build --sr 16000` writes a separate `fsdd_16k_v1.npz`.
+FSDD uses 40 bands because at 8 kHz a 200-sample window gives only 101 frequency bins, so narrow triangles have little to average: 21 of 80 bands would rest on a single bin, against 0 of 40 (measured; the first version of this plan guessed that some bands would be empty, and none are). `store build --sr 16000` writes a separate `fsdd_16k_v1.npz`.
 
 `from p02_features.store import load_store, clip_features` is the supported way in. FSDD's official split keeps all six speakers on both sides, so P4 and P6 must use the `speaker` array for leave-one-speaker-out.
 

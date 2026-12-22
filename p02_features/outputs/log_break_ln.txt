@@ -1,0 +1,8 @@
+$ ./vl -m p02_features whisper --clips 1 --inject ln
+
+== Whisper parity on 1 LibriSpeech clips, float32, fault: ln ==
+clip              length          our shape  same shape  max diff
+----------------  --------------  ---------  ----------  --------
+1272-128104-0000  5.9 s           80x585     yes          8.8e-01
+1272-128104-0000  padded to 30 s  80x3000    yes          8.8e-01
+largest difference                                 8.8e-01

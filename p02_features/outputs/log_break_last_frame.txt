@@ -1,0 +1,8 @@
+$ ./vl -m p02_features whisper --clips 1 --inject keep-last-frame
+
+== Whisper parity on 1 LibriSpeech clips, float32, fault: keep-last-frame ==
+clip              length          our shape  same shape  max diff
+----------------  --------------  ---------  ----------  --------
+1272-128104-0000  5.9 s           80x586     NO           1.6e-05
+1272-128104-0000  padded to 30 s  80x3001    NO           1.6e-05
+largest difference                                 1.6e-05

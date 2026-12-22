@@ -17,3 +17,5 @@ checkpoints/
 runs/
 wandb/
 mlruns/
+# Clips the demo cuts from the dataset; rebuilt on every run
+p02_features/outputs/demo/
