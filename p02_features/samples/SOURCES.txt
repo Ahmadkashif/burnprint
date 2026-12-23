@@ -1,0 +1,7 @@
+file                   source                                    distance  verdict
+---------------------  ----------------------------------------  --------  -------
+fan_good.wav           MIMII 6_dB_fan id_00/good/00000913.wav     0.00035  GOOD
+fan_faulty_missed.wav  MIMII 6_dB_fan id_00/faulty/00000220.wav   0.00069  GOOD
+fan_faulty_caught.wav  MIMII 6_dB_fan id_00/faulty/00000049.wav   0.00212  FAULTY
+digit_seven.wav        FSDD 7_jackson_0.wav                             -        -
+Fan clips: channel 1 of 8, first 5 s, raised by 20 dB. Threshold 0.00113, set on the original full clips.

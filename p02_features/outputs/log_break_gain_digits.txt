@@ -1,0 +1,8 @@
+$ ./vl -m p02_features digits --inject gain --cmvn none mean
+
+== Nearest centroid, digit ID, split official, fault: gain ==
+metric  CMVN  scale  test clips  accuracy %  per speaker %
+------  ----  -----  ----------  ----------  -------------
+cosine  none  none          300        46.7              -
+cosine  mean  none          300        29.7              -
+chance                                             10.0 %

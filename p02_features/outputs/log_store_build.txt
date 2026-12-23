@@ -1,0 +1,20 @@
+$ ./vl -m p02_features store build --set fsdd
+built                                              data/p02_features/fsdd_v1.npz
+time to read, extract and save                     12.2 s (load average at start 14.0, shared machine)
+
+== Store fsdd, format version 1 ==
+key          shape        type
+-----------  -----------  -------
+config_json  scalar       <U189
+mfcc         132750 x 13  float32
+logmel       132750 x 40  float32
+offsets             3001  int64
+embedding    3000 x 78    float32
+clip_id             3000  <U13
+split               3000  <U5
+digit               3000  int64
+speaker             3000  <U8
+take                3000  int64
+config: {"format_version": 1, "name": "fsdd", "kind": "fsdd", "sr": 8000, "n_fft": 200, "hop": 80, "n_mels": 40, "fmax": 4000.0, "n_mfcc": 13, "delta_width": 2, "top_db": 80.0, "pre_emphasis": 0.0}
+size on disk                                       29.47 MB
+consistency check                                  passed

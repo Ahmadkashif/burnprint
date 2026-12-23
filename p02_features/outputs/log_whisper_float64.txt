@@ -1,0 +1,12 @@
+$ ./vl -m p02_features whisper --dtype float64
+
+== Whisper parity on 3 LibriSpeech clips, float64, fault: none ==
+clip              length          our shape  same shape  max diff
+----------------  --------------  ---------  ----------  --------
+1272-128104-0000  5.9 s           80x585     yes          1.4e-05
+1272-128104-0000  padded to 30 s  80x3000    yes          1.4e-05
+1462-170138-0000  14.6 s          80x1455    yes          1.8e-05
+1462-170138-0000  padded to 30 s  80x3000    yes          1.8e-05
+1673-143396-0000  14.7 s          80x1467    yes          1.3e-05
+1673-143396-0000  padded to 30 s  80x3000    yes          1.3e-05
+largest difference                                 1.8e-05

@@ -1,0 +1,8 @@
+$ ./vl -m p02_features filterbank
+
+== Mel filterbank: 80 bands, n_fft 400, 16000 Hz, norm slaney ==
+scale   matrix  1000 Hz in mel  max diff vs librosa  empty bands  one-bin bands
+------  ------  --------------  -------------------  -----------  -------------
+slaney  80x201           15.00              0.0e+00            0              3
+htk     80x201          999.99              0.0e+00            0              9
+plot: p02_features/outputs/filterbank_16k_80.png

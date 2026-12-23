@@ -1,0 +1,13 @@
+$ ./vl -m pytest p02_features -m slow -q -s   (three runs)
+
+3,000 FSDD clips in 6.5 s, load average at start 13.2, shared machine
+.
+1 passed, 75 deselected in 10.92s
+
+3,000 FSDD clips in 7.6 s, load average at start 12.4, shared machine
+.
+1 passed, 75 deselected in 12.20s
+
+3,000 FSDD clips in 1.9 s, load average at start 12.0, shared machine
+.
+1 passed, 75 deselected in 4.55s

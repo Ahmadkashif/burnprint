@@ -1,0 +1,9 @@
+$ ./vl -m p02_features digits --split random
+
+== Nearest centroid, digit ID, split random, fault: none ==
+metric  CMVN  scale  test clips  accuracy %  per speaker %
+------  ----  -----  ----------  ----------  -------------
+cosine  none  none          318        51.3              -
+chance                                             10.0 %
+plot: p02_features/outputs/confusion_digit_random.png
+saved: p02_features/outputs/fsdd_baselines.json (key: metric|cmvn|scale)

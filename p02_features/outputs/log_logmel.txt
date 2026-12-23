@@ -1,0 +1,7 @@
+$ ./vl -m p02_features logmel
+
+== Log-mel, mode db, fault: none ==
+audio                                              93680 samples, 5.86 s
+shape (mel bands x frames)                         80 x 586
+max difference vs librosa                          4.05e-07 dB
+plot: p02_features/outputs/logmel_db.png

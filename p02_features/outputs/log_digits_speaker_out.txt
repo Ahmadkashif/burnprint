@@ -1,0 +1,14 @@
+$ ./vl -m p02_features digits --split speaker-out --cmvn none mean meanvar --scale none zscore
+
+== Nearest centroid, digit ID, split speaker-out, fault: none ==
+metric  CMVN     scale   test clips  accuracy %  per speaker %
+------  -------  ------  ----------  ----------  -------------
+cosine  none     none          3000        38.6  30.0 to 51.6
+cosine  none     zscore        3000        60.6  45.2 to 79.6
+cosine  mean     none          3000        25.7  15.4 to 40.2
+cosine  mean     zscore        3000        46.6  34.4 to 63.8
+cosine  meanvar  none          3000        35.2  26.4 to 48.6
+cosine  meanvar  zscore        3000        41.7  28.0 to 66.6
+chance                                             10.0 %
+plot: p02_features/outputs/confusion_digit_speaker-out.png
+saved: p02_features/outputs/fsdd_baselines.json (key: metric|cmvn|scale)

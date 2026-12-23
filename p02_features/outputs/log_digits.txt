@@ -1,0 +1,20 @@
+$ ./vl -m p02_features digits --cmvn none mean meanvar --metric cosine euclidean --scale none zscore
+
+== Nearest centroid, digit ID, split official, fault: none ==
+metric     CMVN     scale   test clips  accuracy %  per speaker %
+---------  -------  ------  ----------  ----------  -------------
+cosine     none     none           300        47.0              -
+cosine     none     zscore         300        84.0              -
+euclidean  none     none           300        32.0              -
+euclidean  none     zscore         300        84.0              -
+cosine     mean     none           300        29.7              -
+cosine     mean     zscore         300        66.0              -
+euclidean  mean     none           300        19.3              -
+euclidean  mean     zscore         300        65.3              -
+cosine     meanvar  none           300        48.3              -
+cosine     meanvar  zscore         300        57.3              -
+euclidean  meanvar  none           300        48.3              -
+euclidean  meanvar  zscore         300        56.7              -
+chance                                             10.0 %
+plot: p02_features/outputs/confusion_digit_official.png
+saved: p02_features/outputs/fsdd_baselines.json (key: metric|cmvn|scale)

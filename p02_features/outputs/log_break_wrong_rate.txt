@@ -1,0 +1,7 @@
+$ ./vl -m p02_features digits --inject wrong-rate
+
+== Nearest centroid, digit ID, split official, fault: wrong-rate ==
+metric  CMVN  scale  test clips  accuracy %  per speaker %
+------  ----  -----  ----------  ----------  -------------
+cosine  none  none          300        15.3              -
+chance                                             10.0 %
